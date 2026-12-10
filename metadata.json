@@ -1,0 +1,6 @@
+{
+  "name": "Rural Teleconsultation Lite",
+  "description": "Offline-first teleconsultation platform enabling rural health workers in India to register patients, record vital signs and symptoms offline, and synchronize securely with remote doctors.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

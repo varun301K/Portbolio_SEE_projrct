@@ -1,0 +1,518 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "Authenticated application user profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 254
+        },
+        "role": {
+          "type": "string",
+          "enum": ["health_worker", "doctor", "admin"]
+        },
+        "assignedLocation": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "isActive": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "email", "role", "assignedLocation", "isActive", "createdAt", "updatedAt"]
+    },
+    "StaffDirectoryEntry": {
+      "title": "StaffDirectoryEntry",
+      "description": "Non-PII staff lookup record for assigning doctors and displaying clinician names.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "role": {
+          "type": "string",
+          "enum": ["health_worker", "doctor", "admin"]
+        },
+        "assignedLocation": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "name", "role", "assignedLocation", "updatedAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Registered rural clinic patient record with explicit consent.",
+      "type": "object",
+      "properties": {
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "age": {
+          "type": "number"
+        },
+        "gender": {
+          "type": "string",
+          "enum": ["Male", "Female", "Other"]
+        },
+        "village": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "district": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "contact": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "emergencyContact": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "medicalHistory": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "allergies": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "consentGiven": {
+          "type": "boolean"
+        },
+        "consentDate": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "registrationDate": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "patientId",
+        "name",
+        "age",
+        "gender",
+        "village",
+        "district",
+        "state",
+        "contact",
+        "emergencyContact",
+        "medicalHistory",
+        "allergies",
+        "consentGiven",
+        "consentDate",
+        "registrationDate",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Consultation": {
+      "title": "Consultation",
+      "description": "Teleconsultation request created by a health worker for remote doctor review.",
+      "type": "object",
+      "properties": {
+        "consultationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "patientName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "patientAge": {
+          "type": "number"
+        },
+        "patientVillage": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "healthWorkerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "mainComplaint": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 200
+        },
+        "symptoms": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 2000
+        },
+        "symptomDuration": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "existingConditions": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "additionalNotes": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Pending", "Under Review", "Reviewed", "Follow-up Required", "Completed"]
+        },
+        "syncStatus": {
+          "type": "string",
+          "enum": ["Pending", "Syncing", "Synced", "Failed"]
+        },
+        "clientCreatedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "consultationId",
+        "patientId",
+        "patientName",
+        "patientAge",
+        "patientVillage",
+        "healthWorkerId",
+        "doctorId",
+        "mainComplaint",
+        "symptoms",
+        "symptomDuration",
+        "existingConditions",
+        "additionalNotes",
+        "status",
+        "syncStatus",
+        "clientCreatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VitalSigns": {
+      "title": "VitalSigns",
+      "description": "Patient vital sign measurements linked to a consultation.",
+      "type": "object",
+      "properties": {
+        "vitalId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "consultationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "recordedBy": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "temperature": {
+          "type": "number"
+        },
+        "bloodPressure": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 20
+        },
+        "heartRate": {
+          "type": "number"
+        },
+        "oxygenSaturation": {
+          "type": "number"
+        },
+        "weight": {
+          "type": "number"
+        },
+        "respiratoryRate": {
+          "type": "number"
+        },
+        "clientRecordedAt": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "recordedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "vitalId",
+        "consultationId",
+        "patientId",
+        "recordedBy",
+        "temperature",
+        "bloodPressure",
+        "heartRate",
+        "oxygenSaturation",
+        "weight",
+        "respiratoryRate",
+        "clientRecordedAt",
+        "recordedAt"
+      ]
+    },
+    "DoctorRecommendation": {
+      "title": "DoctorRecommendation",
+      "description": "Clinical notes, recommendations, and follow-up instructions authored by a doctor.",
+      "type": "object",
+      "properties": {
+        "recommendationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "consultationId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "patientId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "healthWorkerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "doctorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "doctorName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "clinicalNotes": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 3000
+        },
+        "recommendations": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 3000
+        },
+        "requestedInfo": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "followUpRequired": {
+          "type": "boolean"
+        },
+        "followUpDate": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "recommendationId",
+        "consultationId",
+        "patientId",
+        "healthWorkerId",
+        "doctorId",
+        "doctorName",
+        "clinicalNotes",
+        "recommendations",
+        "requestedInfo",
+        "followUpRequired",
+        "followUpDate",
+        "createdAt"
+      ]
+    },
+    "SyncLog": {
+      "title": "SyncLog",
+      "description": "Audit log of offline-to-cloud synchronization attempts.",
+      "type": "object",
+      "properties": {
+        "logId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "recordId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "recordType": {
+          "type": "string",
+          "enum": ["patient", "consultation", "vitalSigns", "recommendation"]
+        },
+        "syncStatus": {
+          "type": "string",
+          "enum": ["Pending", "Syncing", "Synced", "Failed"]
+        },
+        "lastSyncTime": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "errorMessage": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "logId",
+        "userId",
+        "recordId",
+        "recordType",
+        "syncStatus",
+        "lastSyncTime",
+        "errorMessage"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "Private user account profiles containing email and RBAC role."
+    },
+    "/staffDirectory/{userId}": {
+      "schema": { "$ref": "#/entities/StaffDirectoryEntry" },
+      "description": "Non-PII staff lookup directory for doctors and health workers."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Registered rural patients with demographic, allergy, and consent data."
+    },
+    "/consultations/{consultationId}": {
+      "schema": { "$ref": "#/entities/Consultation" },
+      "description": "Teleconsultation requests submitted by health workers."
+    },
+    "/vitalSigns/{vitalId}": {
+      "schema": { "$ref": "#/entities/VitalSigns" },
+      "description": "Vital signs measurements linked to a consultation."
+    },
+    "/doctorRecommendations/{recommendationId}": {
+      "schema": { "$ref": "#/entities/DoctorRecommendation" },
+      "description": "Doctor clinical notes, recommendations, and follow-up instructions."
+    },
+    "/syncLogs/{logId}": {
+      "schema": { "$ref": "#/entities/SyncLog" },
+      "description": "Synchronization audit trail entries per user and record."
+    }
+  }
+}
