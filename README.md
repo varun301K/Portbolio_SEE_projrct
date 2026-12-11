@@ -31,3 +31,4 @@ Select any of the **5 fictional demonstration accounts** (2 Health Workers, 2 Do
    ```bash
    firebase deploy --only firestore:rules,firestore:indexes,functions,hosting
    ```
+rural-teleconsultation-lite.vercel.app
